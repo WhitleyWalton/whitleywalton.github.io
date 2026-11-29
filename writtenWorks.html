@@ -103,15 +103,210 @@
       margin: 0
     }
 
-    .grid-container {
-      display: grid;
-      grid-template-columns: 50% 50%;
-      justify-content: center;
-      align-content: center;
-      margin: auto;
-      align-items: space-evenly;
 
+    /* WRITTEN WORKS SECTION */
+
+    .works-section {
+      padding: 45px 35px 65px;
+      width: 100%;
+      font-family: monospace;
     }
+
+    .works-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .works-heading h2 {
+      font-size: 28px;
+      color: rgb(154, 12, 130);
+    }
+
+    .works-heading p {
+      font-size: 15px;
+      font-style: italic;
+    }
+
+
+    /* FILTER BUTTONS */
+
+    .work-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      background-color: antiquewhite;
+      color: purple;
+      border: 1px solid purple;
+      padding: 10px 18px;
+      font-family: monospace;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: purple;
+      color: antiquewhite;
+    }
+
+
+    /* GALLERY GRID */
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+      max-width: 1450px;
+      margin: auto;
+    }
+
+
+    /* INDIVIDUAL CARDS */
+
+    .work-card {
+      background-color: antiquewhite;
+      border: 1px solid rgba(154, 12, 130, 0.25);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 5px 8px 15px rgba(65, 2, 55, 0.2);
+    }
+
+    .work-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: white;
+    }
+
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .work-card:hover .work-image img {
+      transform: scale(1.04);
+    }
+
+
+    /* VIEW PDF BUTTON */
+
+    .view-btn {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background-color: purple;
+      color: antiquewhite;
+      border: none;
+      padding: 12px 16px;
+      font-family: monospace;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .view-btn:hover {
+      background-color: rgb(190, 22, 108);
+    }
+
+
+    /* CARD TEXT */
+
+    .work-info {
+      padding: 20px;
+    }
+
+    .work-category {
+      color: rgb(190, 22, 108);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .work-info h3 {
+      font-size: 19px;
+      margin: 12px 0;
+    }
+
+    .work-info p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgb(90, 50, 80);
+    }
+
+
+    /* PDF VIEWER */
+
+    .pdf-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      background-color: rgba(30, 0, 25, 0.9);
+      padding: 25px;
+    }
+
+    .pdf-modal-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .close-pdf {
+      align-self: flex-end;
+      background-color: rgb(190, 22, 108);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+
+    #pdf-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background-color: white;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 550px) {
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-section {
+        padding: 30px 18px;
+      }
+
+      .work-filters {
+        gap: 8px;
+      }
+    }
+
 
 
     footer {
@@ -155,16 +350,227 @@
     <li><a href="dj.html">Disc Jocky</a></li>
   </ul>
 
-  <!-- Sankof(A)I Start-->
-  <div class="grid-container">
-    <iframe src="documents/Sankof(A)I Senior Thesis.pdf" title="Spelman College Senior Thesis (2024)" width="700px"
-      height="700px"></iframe>
-    <iframe src="documents/Combinatorial Game Theory.pdf" title="Spelman College Senior Thesis (2024)" width="700px"
-      height="700px"></iframe>
-    <iframe src="documents/Kingdom Hearts 358_2 Days_  Pay with Our Flesh.pdf"
-      title="Spelman College Senior Thesis (2024)" width="700px" height="700px"></iframe>
+
+  <!-- WRITTEN WORKS GALLERY -->
+
+  <main class="works-section">
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="work-filters">
+
+      <button class="filter-btn active" data-filter="all">
+        All Works
+      </button>
+
+      <button class="filter-btn" data-filter="Quareness">
+        Quareness
+      </button>
+
+      <button class="filter-btn" data-filter="ComputerScience">
+        Computer Science
+      </button>
+
+      <button class="filter-btn" data-filter="GameDesign">
+        Game Design
+      </button>
+
+    </div>
+
+
+    <!-- PDF GALLERY -->
+
+    <div class="works-grid">
+
+
+      <!-- Sankofa -->
+
+      <div class="work-card" data-category="ComputerScience">
+
+        <div class="work-image">
+
+          <img src="images/sankofai_logo.png" alt="Sankof(AI) Essay Cover">
+
+          <button class="view-btn" onclick="openPDF('pdfs/SankofAI_Senior_Thesis.pdf')">
+            VIEW PDF ↗
+          </button>
+
+        </div>
+
+        <div class="work-info">
+
+          <span class="work-category">Computer Science</span>
+
+          <h3>Sankof(AI): Code as Cultural Artifact</h3>
+
+          <p>
+            In my Computer Science final thesis, the topic of Artificial Intelligence (AI)
+            ethics is expanded to creating authentically curated
+            databases, expanding the history and legacy of Black
+            Americans. AI as a tool of education is a key to the
+            future, but too often, AI perpetuates negative
+            stereotypes and upholds caste systems in America.
+            By utilizing databases that hold oral manuscripts,
+            textbooks and scholarly papers, and various forms of
+            media centering on Black American history, AI will
+            be better trained and equipped to educate the world
+            on the impact and importance of Black Americans
+            rather than aid in weaponizing against them.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CGT -->
+
+      <div class="work-card" data-category="ComputerScience">
+
+        <div class="work-image">
+
+          <img src="images/nim.png" alt="Games of No Chance Essay Cover">
+
+          <button class="view-btn" onclick="openPDF('pdfs/Combinatorial Game Theory.pdf')">
+            VIEW PDF ↗
+          </button>
+
+        </div>
+
+        <div class="work-info">
+
+          <span class="work-category">Computer Science</span>
+
+          <h3>“Games of No Chance”: Combinatorial Game Theory </h3>
+
+          <p>
+            Combinatorial Game Theory is based on the mathematics of an impartial game. By looking at a
+            Nim, it proves to be a game of no chance. Creating strategies with a thorough understanding of
+            xor addition, or referred to as the “Nim Sum,” a win can be calculated.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- KH 358/2 Days -->
+
+      <div class="work-card" data-category="GameDesign">
+
+        <div class="work-image">
+
+          <img src="images/kh358.jpg" alt="A Game Worth Knowing About Essay Cover">
+
+          <button class="view-btn" onclick="openPDF('pdfs/Kingdom Hearts 358_2 Days_  Pay with Our Flesh.pdf')">
+            VIEW PDF ↗
+          </button>
+
+        </div>
+
+        <div class="work-info">
+
+          <span class="work-category">Game Design</span>
+
+          <h3>Kingdom Hearts 358/2 Days: Pay with Our Flesh</h3>
+
+          <p>
+            “We do owe stuff to each other in a way that we don’t feel
+            until we are driven to by a time or money limit, and then we give our bodies. Our payment has to
+            be flesh” - Winnie Song.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- BQS Exam -->
+
+      <div class="work-card" data-category="Quareness">
+
+        <div class="work-image">
+
+          <img src="images/bqsLogo.jpg" alt="Black Queer Studies Cover">
+
+          <button class="view-btn" onclick="openPDF('pdfs/BQS Exam.pdf')">
+            VIEW PDF ↗
+          </button>
+
+        </div>
+
+        <div class="work-info">
+
+          <span class="work-category">Quareness</span>
+
+          <h3>Black Queer Studies, Exam I</h3>
+
+          <p>
+            The first way to resolve invisibility is to see. Black women, heterosexual and
+            queer alike,
+            have been coerced to hide their sexuality. Because they are seen as hypersexual and asexual at
+            the same time, it is a constant battle internally. As well, others have deemed that sexuality is not
+            the biggest issue, but rather racism and classism. This is a false pretense that not only silences
+            Black voices in regard to queer rights, but overlooks the complex intersectionality of Black
+            people.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Mini Ethnography: Black College Ballroom Culture -->
+
+      <div class="work-card" data-category="Quareness">
+
+        <div class="work-image">
+
+          <img src="images/essay-cover.jpg" alt="Essay cover">
+
+          <button class="view-btn" onclick="openPDF('pdfs/Anthropology Final.pdf')">
+            VIEW PDF ↗
+          </button>
+
+        </div>
+
+        <div class="work-info">
+
+          <span class="work-category">Quareness</span>
+
+          <h3>Mini Ethnography: Black College Ballroom Culture</h3>
+
+          <p>
+            Studying the Black college Ballroom culture was a beautiful and eye-opening experience.
+            To be in the space is energizing, healing, and tantalizing. Because it was created by Black and
+            Brown people, it still holds many cultural aspects that are heavily used in both cultures and
+            popular culture. The music, the dances, and the walks all tell stories of the origins of Ball and
+            where it can go in the future. Being in a queer community is essential as a young Black college
+            student because it shows the possibilities of a new world.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- PDF VIEWER MODAL -->
+
+  <div id="pdf-modal" class="pdf-modal">
+
+    <div class="pdf-modal-content">
+
+      <button class="close-pdf" onclick="closePDF()">
+        ✕ CLOSE
+      </button>
+
+      <iframe id="pdf-frame" src=""></iframe>
+
+    </div>
+
   </div>
-  <!-- Sankof(A)I End-->
 
 
 
@@ -195,6 +601,106 @@
       </p>
     </div>
   </footer>
+
+
+
+  <script>
+
+    // WAIT UNTIL THE PAGE LOADS
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // GET GALLERY ELEMENTS
+
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const workCards = document.querySelectorAll(".work-card");
+
+
+      // FILTER BUTTON FUNCTIONALITY
+
+      filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+          const filter = button.getAttribute("data-filter");
+
+          // Update active button
+
+          filterButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+          });
+
+          button.classList.add("active");
+
+
+          // Show or hide cards
+
+          workCards.forEach(function (card) {
+
+            const category = card.getAttribute("data-category");
+
+            if (filter === "all" || category === filter) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+
+          });
+
+        });
+
+      });
+
+
+      // OPEN PDF FUNCTION
+
+      window.openPDF = function (pdfPath) {
+
+        const modal = document.getElementById("pdf-modal");
+        const frame = document.getElementById("pdf-frame");
+
+        if (!modal || !frame) {
+          console.error("PDF viewer elements not found!");
+          return;
+        }
+
+        frame.src = pdfPath;
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
+
+      };
+
+
+      // CLOSE PDF FUNCTION
+
+      window.closePDF = function () {
+
+        const modal = document.getElementById("pdf-modal");
+        const frame = document.getElementById("pdf-frame");
+
+        modal.style.display = "none";
+        frame.src = "";
+
+        document.body.style.overflow = "";
+
+      };
+
+
+      // ESCAPE KEY CLOSES PDF
+
+      document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+          window.closePDF();
+        }
+
+      });
+
+    });
+
+  </script>
+
+
 </body>
 
 </html>
